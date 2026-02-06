@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Gaming Login</title>
+
+<style>
+/* ================= RESET ================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+/* ================= BACKGROUND ================= */
+body {
+  height: 100vh;
+  background: radial-gradient(circle at top, #0a1a2f, #000);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+}
+
+/* ================= FLOATING OBJECTS ================= */
+.floating {
+  position: absolute;
+  animation: float 8s ease-in-out infinite;
+  opacity: 0.85;
+}
+
+.controller {
+  width: 120px;
+  height: 60px;
+  border-radius: 40px;
+  background: linear-gradient(145deg, #0ff, #0066ff);
+  box-shadow: 0 0 20px #00f;
+}
+
+.controller::before,
+.controller::after {
+  content: '';
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  background: #000;
+  border-radius: 50%;
+  top: 20px;
+}
+
+.controller::before { left: 30px; }
+.controller::after { right: 30px; }
+
+.block-character {
+  width: 50px;
+  height: 70px;
+  background: #00aaff;
+  box-shadow: inset 0 0 0 4px #000;
+}
+
+.block-character::before {
+  content: '';
+  position: absolute;
+  width: 50px;
+  height: 20px;
+  background: #005577;
+  top: -20px;
+}
+
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-30px); }
+}
+
+/* ================= LOGIN CARD ================= */
+.login-box {
+  width: 350px;
+  padding: 40px;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(12px);
+  border-radius: 16px;
+  box-shadow: 0 0 40px #0055ff;
+  text-align: center;
+  z-index: 2;
+}
+
+.login-box h1 {
+  margin-bottom: 25px;
+  color: #00ccff;
+  letter-spacing: 2px;
+}
+
+.input-box {
+  margin-bottom: 20px;
+}
+
+.input-box input {
+  width: 100%;
+  padding: 12px;
+  background: #000;
+  border: 1px solid #00aaff;
+  border-radius: 8px;
+  color: #fff;
+  outline: none;
+}
+
+.input-box input:focus {
+  box-shadow: 0 0 10px #00aaff;
+}
+
+button {
+  width: 100%;
+  padding: 12px;
+  background: linear-gradient(135deg, #00ccff, #0044ff);
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  color: #000;
+  cursor: pointer;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 20px #00ccff;
+}
+
+.footer {
+  margin-top: 15px;
+  font-size: 12px;
+  color: #aaa;
+}
+
+/* ================= OBJECT POSITIONS ================= */
+.c1 { top: 10%; left: 5%; animation-duration: 7s; }
+.c2 { top: 70%; left: 10%; animation-duration: 9s; }
+.c3 { top: 15%; right: 8%; animation-duration: 6s; }
+.c4 { bottom: 10%; right: 12%; animation-duration: 10s; }
+</style>
+</head>
+
+<body>
+
+<!-- Floating Gaming Elements -->
+<div class="floating controller c1"></div>
+<div class="floating controller c2"></div>
+<div class="floating block-character c3"></div>
+<div class="floating block-character c4"></div>
+
+<!-- Login Box -->
+<div class="login-box">
+  <h1>PLAYER LOGIN</h1>
+  <div class="input-box">
+    <input type="text" placeholder="Username">
+  </div>
+  <div class="input-box">
+    <input type="password" placeholder="Password">
+  </div>
+  <button onclick="login()">LOGIN</button>
+  <div class="footer">Powered by Gaming UI</div>
+</div>
+
+<script>
+function login() {
+  alert("Welcome, Player 🎮");
+}
+</script>
+
+</body>
+</html>
